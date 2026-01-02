@@ -1,0 +1,314 @@
+<html lang="en">
+  <!-- 
+  Remodel By M Bagus Pratama
+    -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.4/dist/sweetalert2.all.min.js"></script>
+    <!-- Tambahan untuk animasi kembang api -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <title>Happy Birth Day</title>
+    <style>
+      html { scroll-behavior: smooth; } 
+      * { padding: 0; margin: 0; font-family: "Ubuntu"; color: rgb(56, 56, 56); } 
+      body { 
+        background: wheat; 
+        /* background-image: url("https://wallpaper.dog/large/10871886.png"); */ 
+        background-image: linear-gradient(#ff71c0, #b983ff, #5aaeff); 
+        background-position: center; 
+        background-size: cover; 
+        overflow: hidden; 
+        position: relative; /* Untuk posisi balon dan kembang api */
+      } 
+      .open { 
+        background-image: linear-gradient(#ff71c0, #b983ff); 
+        height: 100vh; 
+        width: 100vw; 
+        position: fixed; 
+        top: 0; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        align-content: center; 
+        justify-content: center; 
+        z-index: 1; 
+        transition: 0.5s all ease; 
+      } 
+      .open h2 { 
+        /* margin: 0 30px; */ 
+        margin-bottom: 20px; 
+        color: rgb(56, 56, 56); 
+        text-align: center; 
+        max-width: 600px; 
+      } 
+      .open .card { 
+        background: white; 
+        padding: 30px; 
+        border-radius: 10px; 
+        box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.123); 
+        text-align: center; 
+      } 
+      .open .card h3 { 
+        margin-top: 20px; 
+      } 
+      .open .card img { 
+        height: 100px; 
+      } 
+      .atas { 
+        height: 100vh; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center; 
+      } 
+      .atas img { 
+        height: 200px; 
+        margin-bottom: 50px; 
+        padding: 20px 30px; 
+        background: white; 
+        border-radius: 20px; 
+        box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.123); 
+      } 
+      .atas h2 { 
+        font-size: 1.5em; 
+        padding: 20px 30px; 
+        background: white; 
+        border-radius: 20px; 
+        box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.123); 
+      } 
+      p { 
+        display: block; 
+        text-align: center; 
+        color: rgb(56, 56, 56); 
+        background: white; 
+        font-weight: bold; 
+        font-size: 1.5em; 
+        padding: 50px 30px; 
+        margin: 40px 20px; 
+        border-radius: 20px; 
+        box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.123); 
+      } 
+      p.wm { 
+        width: fit-content; 
+        margin-top: 100px; 
+        margin-bottom: 0; 
+        padding: 10px 20px; 
+        border-radius: 10px 10px 0 0; 
+        font-weight: 500; 
+        font-size: .9em; 
+        color: red; 
+      } 
+      p.wm a { 
+        color: red; 
+        text-decoration: none; 
+      } 
+      .material-icons-sharp { 
+        color: red; 
+        font-size: 30px; 
+        transform: translateY(5px); 
+        animation: kenyal 2s ease infinite; 
+        cursor: pointer; 
+      } 
+      @keyframes kenyal { 
+        0% { transform: scale(1) translateY(5px); } 
+        50% { transform: scale(1.2) translateY(5px); } 
+        100% { transform: scale(1) translateY(5px); } 
+      }
+
+      /* Tambahan CSS untuk balon */
+      .balloon {
+        position: absolute;
+        bottom: -100px;
+        width: 50px;
+        height: 70px;
+        background: radial-gradient(circle at 30% 30%, #ff6b6b, #feca57);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        animation: float 10s linear infinite;
+        z-index: 0;
+      }
+      .balloon:nth-child(2) {
+        left: 10%;
+        animation-delay: 1s;
+        background: radial-gradient(circle at 30% 30%, #48dbfb, #0abde3);
+      }
+      .balloon:nth-child(3) {
+        left: 20%;
+        animation-delay: 2s;
+        background: radial-gradient(circle at 30% 30%, #ff9ff3, #f368e0);
+      }
+      .balloon:nth-child(4) {
+        left: 30%;
+        animation-delay: 3s;
+        background: radial-gradient(circle at 30% 30%, #54a0ff, #2e86de);
+      }
+      .balloon:nth-child(5) {
+        left: 40%;
+        animation-delay: 4s;
+        background: radial-gradient(circle at 30% 30%, #5f27cd, #341f97);
+      }
+      .balloon:nth-child(6) {
+        left: 50%;
+        animation-delay: 5s;
+        background: radial-gradient(circle at 30% 30%, #00d2d3, #54a0ff);
+      }
+      .balloon:nth-child(7) {
+        left: 60%;
+        animation-delay: 6s;
+        background: radial-gradient(circle at 30% 30%, #ff9f43, #ee5a24);
+      }
+      .balloon:nth-child(8) {
+        left: 70%;
+        animation-delay: 7s;
+        background: radial-gradient(circle at 30% 30%, #c44569, #f8b500);
+      }
+      .balloon:nth-child(9) {
+        left: 80%;
+        animation-delay: 8s;
+        background: radial-gradient(circle at 30% 30%, #6c5ce7, #a29bfe);
+      }
+      .balloon:nth-child(10) {
+        left: 90%;
+        animation-delay: 9s;
+        background: radial-gradient(circle at 30% 30%, #fd79a8, #e84393);
+      }
+      @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+      }
+
+      /* Tambahan untuk kembang api (akan dikontrol oleh JS) */
+      #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body class="body">
+    <audio class="audio" src="https://dekatutorial.github.io/Selamat%20Ulang%20Tahun%20[Jamrud].mp3" autoplay type="audio" loop=""></audio>
+    <!-- Canvas untuk kembang api -->
+    <canvas id="confetti-canvas"></canvas>
+    <!-- Balon -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="open">
+      <div class="card">
+        <h2>Ada pesan buat qiqin ^_^ 😳💖</h2>
+          <img onclick="mulai()" src="https://dekatutorial.github.io/spesial_mail.png" alt="" srcset="" />
+        <h3>Tekan love nya sayaang :3</h3>
+      </div>
+    </div>
+    <div class="atas" id="atas">
+      <img onclick="mulai()" src="https://dekatutorial.github.io/spesial_stikerUltah.png" alt="" />
+      <h2>Scroll kebawah ya cantiikk😳👇</h2>
+    </div>
+
+    <p data-aos="zoom-in">Tepat hari ini salah satu wanita kuat lahir ke dunia, dia juga princenss yang lucu dan imut xixixi >_< </p>
+	<center>
+	<img onclick="mulai()" src="https://i.pinimg.com/736x/d7/1c/f4/d71cf47bba8357fc2a21a0cbc30f5350.jpg" alt="" height="450" width="300" />
+    </center>
+   <p data-aos="zoom-in">Gak terasa yaa padahal kemarin kita kayak nya baru jumpa, tapi sekarang dedek uda 19 aja makin tua wkwkk😳😂</p>
+    <p data-aos="zoom-in">Pokoknya doa yang terbaik selalu buat qiqin, semoga apa yang diinginkan tercapai ya sayaang😳🤲✨ </p>
+	<p data-aos="zoom-in">Selamat hari lahir buat yang Terspesial, qinayah😳🎂💖</p>
+    <p data-aos="zoom-in">btw kan sudah lampu hijau ya, aku juga sayang banget sama dedek, hari" aku selalu berwarna karna ada dedek </p>
+<p data-aos="zoom-in">aku rasa pun lebih bagus kalo kita ada status dibanding hts gajelas kan wkwk </p>
+<p data-aos="zoom-in">dedek mau gak jadi pacar aku ?😳💍💖 </p>    
+    <p data-aos="zoom-in">Pencet love buat jawab sayaang 
+      <i onclick="tanya()" class="material-icons-sharp"> favorite </i></p>
+
+    <script>
+      var musik = "";
+    </script>
+    <script> AOS.init({ once: true, }); </script> 
+    <script> 
+      var audio = document.querySelector(".audio"); 
+      if(musik) {audio.src = musik;} 
+      
+      // Fungsi untuk memulai animasi kembang api
+      function startConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const myConfetti = confetti.create(canvas, {
+          resize: true,
+          useWorker: true
+        });
+        myConfetti({
+          particleCount: 100,
+          spread: 160,
+          origin: { y: 0.6 }
+        });
+        // Ulangi kembang api setiap beberapa detik
+        setInterval(() => {
+          myConfetti({
+            particleCount: 50,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+          });
+          myConfetti({
+            particleCount: 50,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+          });
+        }, 3000);
+      }
+
+      function mulai() { 
+        audio.play(); 
+        document.querySelector(".open").style = "opacity: 0;"; 
+        document.querySelector(".body").style = "overflow-y: scroll;"; 
+        setTimeout(function () { 
+          document.querySelector(".open").style.display = "none"; 
+        }, 1000); 
+        // Mulai animasi kembang api setelah halaman dibuka
+        startConfetti();
+      } 
+      
+      function wa(isi) { 
+        window.open("https://api.whatsapp.com/send?text= " + isi); 
+      } 
+      
+      async function tanya() { 
+        var { value: jawaban } = await Swal.fire({ 
+          title: "pilih dan kirim ke aku ya cantiikk", 
+          input: "radio", 
+          inputOptions: { 
+            mau: "Mau", 
+            tidak: "Tidak Mau" 
+          }, 
+          inputValidator: (value) => { 
+            if (!value) { 
+              return "Pilih salah satu dong!"; 
+            } 
+          } 
+        }); 
+        if (jawaban === "mau") { 
+          wa("iyyaaa aku mau kok jadi pacar kamu sayaang"); 
+        } else if (jawaban === "tidak") { 
+          await Swal.fire("harus mau dong sayaang pwiisss"); 
+        } 
+      } 
+    </script> 
+    <p class="wm"><span><a href=""></a></span></p>
+  </body>
+</html>
